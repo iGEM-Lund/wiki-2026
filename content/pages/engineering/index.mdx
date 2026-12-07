@@ -3,7 +3,7 @@ title: Engineering
 ---
 Our project can be viewed as an **overarching <Tooltip text="A repeating engineering loop: design a solution, build it, test it, and learn from the result to improve the next design.">Design–Build–Test–Learn (DBTL) cycle</Tooltip>**, progressing from the **initial concept** toward the envisioned **integrated system** of AnTigone. Within this broader process, **several smaller DBTL cycles addressed specific experimental challenges**, allowing us to iteratively refine individual components of our design.
 
-Each cycle generated observations that informed subsequent experiments, prompted design modifications, and changed how we interpreted our results. As we  had limited access and time in the lab, some DBTL cycles were carried out in parallel and some, mentioned in this section, are still open and we invite future researchers and students to carry out and build on what we assessed with our project.
+Each cycle generated observations that informed subsequent experiments, prompted design modifications, and changed how we interpreted our results. As we had limited access and time in the lab, some DBTL cycles were carried out in parallel and some, mentioned in this section, are still open and we invite future researchers and students to carry out and build on what we assessed with our project.
 
 <SliceWheel slices={[{"title":"Design","body":"We designed AnTigone around the testosterone-transforming enzymes, AKR1D1 and ci2350. Our initial genetic designs evolved to include alternative fusion tags (MBP, SUMO, and TrxA), ci2350 variants carrying the R215A and V263I mutations, and hypoxia-responsive regulatory elements intended to control enzyme expression under oxygen-limited conditions."},{"title":"Build","body":"We assembled our expression constructs using restriction cloning, transformed them into *E. coli*, and produced recombinant enzymes for characterization. Repeated difficulties with pET-11a digestion and cloning led us to adopt the pET-BLANK strategy. We also constructed alternative AKR1D1 and ci2350 fusion-tag variants and introduced targeted ci2350 mutations to investigate additional enzyme configurations."},{"title":"Test","body":"We evaluated cloning outcomes through colony PCR and sequencing, compared AKR1D1 fusion tags, temperatures and IPTG concentrations using SDS-PAGE, and investigated protein recovery through IMAC. To assess testosterone-transforming activity, we developed NAD(P)H-based assays with testosterone."},{"title":"Learn","body":"Our experiments led us to revise our cloning strategy, prioritize ci2350–MBP for biochemical characterization, and select AKR1D1–TrxA for further solubility optimization. Unexpected NADPH consumption in control preparations revealed that additional analytical validation was needed before claiming testosterone conversion."}]} cycle />
 
@@ -16,7 +16,7 @@ Our main challenges and small DBTL cycles refer to:
 
 In parallel, **computational enzyme engineering informed our choice of variants** for experimental investigation.
 
-<Pillars pillars={[{"title":"Cycle 1 - Rational Engineering of Enzyme Specificity","heading":"Rational Engineering of Enzyme Specificity","color":"teal"},{"title":"Cycle 2 -  Cloning","heading":"Improving the cloning workflow","color":"rose"},{"title":"Cycle 3 - Fusion tags and Induction strength","heading":"AKR1D1: Fusion Tag and Induction Strength","color":"kraft"},{"title":"Cycle 4 - Enzymatic Assay","heading":"Developing a Reliable Enzyme Activity Assay","color":"crimson"}]} />
+<Pillars pillars={[{"title":"Cycle 1 - Rational Engineering of Enzyme Specificity","heading":"Rational Engineering of Enzyme Specificity","color":"teal"},{"title":"Cycle 2 - Cloning","heading":"Improving the cloning workflow","color":"rose"},{"title":"Cycle 3 - Fusion tags and Induction strength","heading":"AKR1D1: Fusion Tag and Induction Strength","color":"kraft"},{"title":"Cycle 4 - Enzymatic Assay","heading":"Developing a Reliable Enzyme Activity Assay","color":"crimson"}]} />
 
 All **cycles are interconnected**: improvements in cloning allowed the production of alternative enzyme constructs, while expression and activity experiments revealed additional requirements for future optimizations.
 
@@ -126,7 +126,7 @@ After identifying our problem and chosen the strategy to continue **we successfu
     Challenge
   </CardTitle>
 
-  Based on previous reports in the literature  (<Citation reference="penning-2023" narrative={false} />; <Citation reference="shutevska-et-al-2024" narrative={false} />), we anticipated that recombinant expression of our target enzymes could lead to the formation of inclusion bodies, limiting the recovery of soluble, functional protein. To address this challenge, we investigated and compared different solubility-enhancing fusion tags, with particular attention to AKR1D1. Our objective was to identify an expression configuration that would maximize soluble protein yield and facilitate downstream purification and enzymatic characterization. Beyond improving laboratory-scale production, we also considered the potential scalability of the expression and purification strategy, keeping in mind the requirements for future biotechnological and pharmaceutical applications in the context of our intended product.&#x20;
+  Based on previous reports in the literature (<Citation reference="penning-2023" narrative={false} />; <Citation reference="shutevska-et-al-2024" narrative={false} />), we anticipated that recombinant expression of our target enzymes could lead to the formation of inclusion bodies, limiting the recovery of soluble, functional protein. To address this challenge, we investigated and compared different solubility-enhancing fusion tags, with particular attention to AKR1D1. Our objective was to identify an expression configuration that would maximize soluble protein yield and facilitate downstream purification and enzymatic characterization. Beyond improving laboratory-scale production, we also considered the potential scalability of the expression and purification strategy, keeping in mind the requirements for future biotechnological and pharmaceutical applications in the context of our intended product.&#x20;
 </Card>
 
 ### Design
@@ -254,7 +254,6 @@ We investigated activity for the following constructs:
   </Expandable>
 </Card>
 
-
 ### Test
 
 Initial enzyme-containing samples showed decreases in NAD(P)H absorbance. However, similar decreases were also observed in empty-vector preparations, preventing enzyme-specific interpretation of the signal.
@@ -274,14 +273,13 @@ These findings suggest non-specific protein recovery or possible carryover durin
   | <Ref target="card-mbtet" linkText="37" /> | Bradford quantification showed high protein concentration in empty-vector controls. Assay results were inconclusive as control samples showed use of NADPH as a cofactor. |
   | <Ref target="card-f98o6" linkText="38" /> | Assays performed on ci2350-MBP and ci2350-MBP double mutant. We continued troubleshooting but NADPH measurements remained inconclusive                                    |
   | <Ref target="card-7m4pn" linkText="39" /> | Background NADH consumption is identified as a major limitation of the assay                                                                                              |
-  | <Ref target="card-54uj0" linkText="40" /> | Troubleshooting testosterone-reduction assays, introduction of substrate-free negative control,  NADH measurements remained inconclusive                                  |
+  | <Ref target="card-54uj0" linkText="40" /> | Troubleshooting testosterone-reduction assays, introduction of substrate-free negative control, NADH measurements remained inconclusive                                   |
 </TableWithCaption>
 
 ### Learn
 
 The experiments demonstrated that **NAD(P)H consumption alone could not establish enzyme-specific testosterone conversion** because background cofactor consumption, uncertain sample composition, and variability between experiments limited the interpretation of our results. The available measurements could not confirm the intended testosterone transformation or any reduction in androgenic activity. Further testing should **include <Tooltip text="Measures the mass of molecules very precisely, so it can tell testosterone apart from its reduced product.">Mass Spectrometry</Tooltip> and/or <Tooltip text="Cells carrying the androgen receptor and a reporter gene that switches on when a molecule activates the receptor.">Androgen Receptor Assay</Tooltip> to confirm product formation and any changes in androgenic activity**. Alongside this, our enzyme activity model of the R215A + V263I double mutant will serve as a predictive layer, helping us to understand the enzyme's preference between the two steroids ([Results](/results#modeling-enzyme-production-and-activity)).
 
-&#x20;&#x20;
+
 
 ---
-
