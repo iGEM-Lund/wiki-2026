@@ -419,7 +419,7 @@ export function AntigoneReveal() {
           }}
         >
           <p>
-            An engineered bacteria designed to convert testosterone into a less active form in the gut, helping to reduce hyperandrogenism-related symptoms PMOS.
+            An engineered bacteria designed to convert testosterone into a less active form in the gut, helping to reduce hyperandrogenism-related symptoms of PMOS.
           </p>
           {/* Here, on the screen with the description, so it is seen without
               scrolling: the video itself is just below (presentation-video.tsx). */}
