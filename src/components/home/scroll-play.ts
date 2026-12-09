@@ -86,8 +86,10 @@ export function useTimedToggle(on: boolean, ms: number) {
 }
 
 // A point in the scroll where an animation starts that plays by itself,
-// and how long it plays for.
-export type Hold = { at: number; ms: number };
+// and how long it plays for; and, optionally, whether to hold there at
+// all, asked as the scroll crosses it (no, say, when it has already
+// played and the reader is only coming back down to it).
+export type Hold = { at: number; ms: number; when?: () => boolean };
 
 // Scroll progress through the pinned stretch of `ref`: 0 as its top reaches
 // the top of the screen, 1 as its bottom reaches the bottom. Scrolling down
@@ -124,7 +126,7 @@ export function useScrollProgress(ref: RefObject<HTMLElement | null>, holds: rea
       let p = clamp01((window.scrollY - top) / span);
       if (last !== null && p > last && !skipping()) {
         const from = last;
-        const hold = holds.find(({ at }) => from < at && at <= p);
+        const hold = holds.find(({ at, when }) => from < at && at <= p && (when?.() ?? true));
         if (hold) {
           // A pixel past it: at a fractional pixel ratio the page can only
           // stop on device pixels, and one landing just short of the hold

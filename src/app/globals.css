@@ -6600,8 +6600,10 @@ article .layout__column p {
    draws the AnTigone mark, and the words under it fold up into the name
    (src/components/home/antigone-reveal.tsx). */
 .antigone-reveal {
-  /* Keep in step with PLAY_VH in the script. */
-  --play: 120vh;
+  /* Keep in step with PLAY_VH in the script. Short: the scene plays by
+     itself near its start, and the presentation video comes right after,
+     so no long stretch of scrolling where nothing changes. */
+  --play: 12vh;
   height: calc(100vh + var(--play));
 }
 .antigone-reveal__stage {
@@ -6697,6 +6699,69 @@ article .layout__column p {
   font-family: var(--font-heading);
   font-size: clamp(0.95rem, 2.2vw, 1.75rem);
   color: var(--heading);
+}
+.antigone-reveal__tagline p {
+  margin: 0;
+}
+/* Under the description: that the presentation video is just below. */
+.antigone-reveal__tagline .antigone-reveal__video-lead {
+  margin-top: 1.2em;
+  font-size: 0.8em;
+  color: var(--heading-minor);
+}
+.antigone-reveal__video-arrow {
+  display: block;
+  margin: 0.3em auto 0;
+  width: 1.3em;
+  height: 1.3em;
+  animation: video-arrow-nudge 1.8s ease-in-out infinite;
+}
+@keyframes video-arrow-nudge {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 0.3em; }
+}
+/* On a short screen the extra lines would push the mark up under the nav:
+   the arrow goes at the end of the sentence instead, closer under it. */
+@media (max-height: 50rem) {
+  .antigone-reveal__tagline .antigone-reveal__video-lead {
+    margin-top: 0.6em;
+  }
+  .antigone-reveal__video-arrow {
+    display: inline-block;
+    vertical-align: -0.25em;
+    margin: 0 0 0 0.25em;
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .antigone-reveal__video-arrow {
+    animation: none;
+  }
+}
+
+/* Under the story: the presentation video (src/components/home/
+   presentation-video.tsx), announced on the story's last screen. */
+.home-video {
+  max-width: 56rem;
+  margin: 0 auto;
+  /* Enough below the player (it is the end of the page) that it can be
+     scrolled up to the middle of the screen: half the screen less half the
+     player's height, whose width is the column's less the side padding. */
+  padding: 2rem 1.25rem max(5rem, calc(50vh - (min(56rem, 100vw) - 2.5rem) * 9 / 32));
+  background: var(--bg);
+}
+.home-video__frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: var(--lift);
+}
+.home-video__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 /* A paper tag on a pin, like back-to-top's but in the flow of the page

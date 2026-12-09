@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import { ChevronsDown } from 'lucide-react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { LogoKnot, STROKES } from '@/components/antigone-logo';
 import { drawWoman, POSES, type Look, type Pose, type V3 } from '@/lib/women-on-line';
 import { THREAD_EXIT } from './solution-papers';
@@ -18,11 +19,11 @@ import { LayerArt } from './women-art';
 
 // How much scroll it plays over once pinned (--play in globals.css, in vh),
 // and a point `vh` into that, as a share of it.
-const PLAY_VH = 120;
+const PLAY_VH = 12;
 const at = (vh: number) => vh / PLAY_VH;
 
-// All of it plays as one, by itself, over PLAY_MS, once pinned (and back,
-// if the reader scrolls back above it), each part over its own stretch, in
+// All of it plays as one, by itself, over PLAY_MS, once pinned (only the
+// first time: see AntigoneReveal), each part over its own stretch, in
 // ms, running on into the next: the mark drawing itself in, its strokes in
 // turn as in the site's header (antigone-logo.tsx), then its knot popping
 // in; the words and her coming in under it; the words folding up into the
@@ -62,8 +63,6 @@ const NAME_GAP = 3;
 // height the whole group is lifted off the middle, as shares of it.
 const BLURB_GAP = 0.03;
 const LIFT = 0.06;
-
-const HOLDS: Hold[] = [{ at: START_AT, ms: PLAY_MS }];
 
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -146,9 +145,16 @@ const WORDS: { text: string; goes?: boolean; space?: boolean }[] = [
 
 export function AntigoneReveal() {
   const sectionRef = useRef<HTMLElement>(null);
-  const p = useScrollProgress(sectionRef, HOLDS);
+  // Played once, when the scroll first reaches START_AT, and then left
+  // finished: the presentation video is just below it, and a reader
+  // scrolling back up (from the video, or on into the scene above) and down
+  // again must not have the page held while it all plays over again.
+  const played = useRef(false);
+  const holds = useMemo<Hold[]>(() => [{ at: START_AT, ms: PLAY_MS, when: () => !played.current }], []);
+  const p = useScrollProgress(sectionRef, holds);
   const entered = useEntered(sectionRef);
-  const penMs = useTimedToggle(p >= START_AT, PLAY_MS) * PLAY_MS;
+  if (p >= START_AT) played.current = true;
+  const penMs = useTimedToggle(played.current, PLAY_MS) * PLAY_MS;
   const words = phase(penMs, WORDS_IN);
   const name = smooth(phase(penMs, NAME));
   const peacock = smooth(phase(penMs, PEACOCK));
@@ -404,7 +410,7 @@ export function AntigoneReveal() {
           </span>
           <span style={pieceStyle(3)}>one</span>
         </p>
-        <p
+        <div
           className="antigone-reveal__tagline"
           style={{
             top: `${(nameEnd + blurbGap).toFixed(1)}px`,
@@ -412,8 +418,16 @@ export function AntigoneReveal() {
             visibility: start ? undefined : 'hidden',
           }}
         >
-          An engineered bacteria designed to convert testosterone into a less active form in the gut, helping to reduce hyperandrogenism-related symptoms PMOS.
-        </p>
+          <p>
+            An engineered bacteria designed to convert testosterone into a less active form in the gut, helping to reduce hyperandrogenism-related symptoms PMOS.
+          </p>
+          {/* Here, on the screen with the description, so it is seen without
+              scrolling: the video itself is just below (presentation-video.tsx). */}
+          <p className="antigone-reveal__video-lead">
+            For an overview of the whole project, watch our presentation video below:
+            <ChevronsDown className="antigone-reveal__video-arrow" aria-hidden="true" />
+          </p>
+        </div>
         <span
           ref={startRef}
           className="antigone-reveal__start"
